@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="project-info" wx:if="{{project}}">
+    <view class="project-name">{{project.name}}</view>
+    <view class="project-code">{{project.code}}</view>
+  </view>
+
+  <view class="category-tabs">
+    <view class="tab {{currentCategory===item?'active':''}}" wx:for="{{categories}}" wx:key="*this" bindtap="switchCategory" data-cat="{{item}}">{{item}}</view>
+  </view>
+
+  <view class="guide-list">
+    <view class="guide-card" wx:for="{{procedures}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="guide-title">{{item.title}}</view>
+      <view class="guide-summary" wx:if="{{item.summary}}">{{item.summary}}</view>
+      <view class="guide-meta">
+        <text class="tag tag-orange">{{item.difficulty||'中级'}}</text>
+        <text class="tag tag-green">{{item.estimatedTime||'约60分钟'}}</text>
+        <text class="tag tag-blue">{{item.category||'拆装'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{procedures.length===0}}">
+    <text>暂无维修指南</text>
+  </view>
+</view>

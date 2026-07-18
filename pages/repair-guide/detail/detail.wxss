@@ -1,0 +1,161 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 16rpx;
+  line-height: 1.4;
+}
+
+.tags {
+  display: flex;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #1a6bff;
+}
+
+.tools-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tool-tag {
+  padding: 10rpx 24rpx;
+  background: #f0f5ff;
+  color: #1a6bff;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.precaution-text {
+  font-size: 26rpx;
+  color: #e54545;
+  line-height: 1.6;
+  background: #fff5f5;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.steps {
+  padding: 0;
+}
+
+.step {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.step:last-child {
+  border-bottom: none;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.step-num {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  background: #1a6bff;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.step-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.step-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.7;
+  padding-left: 60rpx;
+}
+
+.step-img {
+  width: 100%;
+  border-radius: 12rpx;
+  margin-top: 16rpx;
+  padding-left: 60rpx;
+}
+
+.step-warning {
+  font-size: 24rpx;
+  color: #e54545;
+  background: #fff5f5;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  margin-top: 12rpx;
+  padding-left: 60rpx;
+}
+
+.torque-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.7;
+  background: #f8f9fc;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  font-family: monospace;
+}
+
+.fav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.fav-btn {
+  width: 100%;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+  background: #f0f2f5;
+  color: #666;
+  border: none;
+}
+
+.fav-btn.fav-active {
+  background: #fff0e6;
+  color: #ff6b00;
+}

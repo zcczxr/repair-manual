@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="header-bg">
+    <view class="search-bar" bindtap="goSearch">
+      <image class="search-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAAXNSR0IArs4c6QAAAaZJREFUSA2tlrFKw0AcxnNpBZXqY1RcGp2Uuin4AD6B4Au4u7n6AvoG4iK4ufcNBIeC4OJUELQ4tFClpZRr7nLX8E9Ie72UHPm43H3/v++73HGcFEWU/LTb7b3BYHAbx/GNqqpD27Y3TdO8MwxjyzCM50KhsNlisZj4b4CUbTabG4qi3BPRNE28YrG4zPM8smEYKxDEsmGz2dzrdDoGHEugXjAY3DIMY5+G50z7UDQajaamaXrwJ4Ax3Ov1Xug3m3U4HM4TAgCndmH0+vi70+l4ZF9hHMez+Xz+KMvyncFgMK/X60MqVn6Ew+F9q9XyOAl+ETBJkpBer7fBLMsq2I5lWcrT6XR/kYgwPD5B6B+yzOIh4I0qFTadTg+CIChKKEK9FOIYk1Kp9DGbzdSo/k5rmK0gCE7y+fxlQoVhsO2eY18FQRCEPM/vzefzE9d1bymoZFmW/4yYM5LJZJ4qlcp9uVx+po/N0f2OwWjGmUym7TiO0+l0vJkM/u/na4htGK4rLcOQdKN9oV6r1d4bUBOmMplMi6IYyWQyP3BTU8G/X+kfrX+0rmn9AtA0AAAAAElFTkSuQmCC"></image>
+      <text class="search-text">搜索维修手册或故障码...</text>
+    </view>
+  </view>
+
+  <view class="login-prompt" wx:if="{{!loggedIn}}">
+    <text class="prompt-text">请登录后查看维修手册和故障码</text>
+    <button class="prompt-btn" bindtap="goLogin">去登录</button>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-card" bindtap="goProjects">
+      <image class="action-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAqlJREFUeJztmz9oFEEUxj8nxYKDBAQVhYMgKIpY2FhYWFhYWFhYWFhYpLCwUBArC7GxsLNQEASxsLAQC0EQCy0sBBEEQQRBLEQQQRCKRERE5pfdYW+53Z2b290lBz+4zezOe/N95t97M7uBEEIIIYQQQgghhBBCjB2aJEUcx4vT6fQ8gI7jfJ+m6RqApmne7tVrVBTFszRN1wCgKMpJUZRLVVoBgO/7B+M4vgbTNI3D4XCNuW0A7Pf7R1zXXQUQAHBd91oURdf7vYdhGPMAnpBS2znXnYmi6Ea/9wCAnudNB0FwBwC6rjvt+/6dfu9RFMVPkiTZAOj9/r7vH+j3HkVRLJIyAKBp2lcAK/3eo9/vBwASAGg0Gu+jKLoNjGht1LLX6y0T7f3L5fI10d6/qrVq2Zqm2TNABKAoit2iKGozlxVF+bOsu666g+ki0y9FUQQA5HI5A2ga27ZzRVFIMTsQYRh+AbAcRVGd+LLWdd2PhmHcHTFEQ9E0baEois8AMo7jHAAMBoN5ALBt+zCA3xFDRNq2/QXAWlmWbQAwTfMEgLMsyxXbtj8DMJjL9P0T0DRtE0DTdd01ALAs6xaA5TiO+wCAruuzaZr6AJ4SRRH6vr8OYI2UypRSHoZhOATAGIZxBcDUMIxvAMiO4ywCmE6S5DkAyjRNbwCYB/CdEPL7/X6TlPJw2zbGNE0eQNu2bwD4DGCdEFIWLMsqAGjDMKw3AI1S6kvDMF4B2AzDOBwMBocA/ADImqY5S0rNB0EQ2bbdA5BlWeaLotgD4Jum+QDAfl4Hn3meVwD0bNs2AMh2u31fKdUEkJum+ZuIDiiKH0qpveFw+I2IHotbx74QQgghhBBCCCGEEEIIIeRf8BM+MeQYhi2mqgAAAABJRU5ErkJggg=="></image>
+      <text class="action-label">项目列表</text>
+    </view>
+    <view class="action-card" bindtap="goManualList">
+      <image class="action-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAo9JREFUeJztm8FrFEEQxT8nKHgRBBW8CIIiBEEQ/Fs8efDgwYNH8b948uBJPKh4VhAED+I9iCAoeBAEQfCgIIggePAgCKIggoiIyIxboUtMyO7M7PZu7e4b2EszU11VvZmpmQ4hhBBCCCGEkL3ClJQSjHFJTo7VLvQ8d9E591oBKKWmlVJ3lFIPybIBAG3bvlFK3QWglLoKYEMp9Y4s39/SWn8E4C4XC3MYcJZl54koTSl1sFgs7imlPrVtmwD4pqVU5Pt+lcheA7DW9/0Xo/Q7jLGu67oIiBeLxZFS6nuWZS4A13Vr4zh+BsB7mqbfpdRPpdQvAJTW+riUeluWZZumKavV6ieAD621H4vFYq9tWxb7vj+N4/imlPKuALAGAPh9P59Nr8r6+Xz+iIhuENEBAK21JwRA27YfpZTLRCMEcI0RbjQazYhon5TuGGN5WZYLAHi9Xu8DAMYYs0kAnHPSsqzLiYq01pNSOQPAMcYYIto3zi+ldEREpZTjh7WIiJRSs8fzT0QnROQKwm0iqvP9OueaEJFN3v1ZKZVkWXaPiOYiIqLRKIqIPogI2batByIaKaXiUqk0nU6/EtHnfr/PTdOkAOA8z18S0Yf5fH5eRP4AQCmlboiIk2VZm4h+i8hPKRUA2NZaPxGRw+l0ejLLsiYAeJ734E8YKaUsy+oDwGAw+Puslfq+f1lEPgPAlVL1OI6PAHQ7nY4XBMG1KIqGSqnbInKXcfqBLzRNUwOAWF0MAKSUsyzrCYBT+/2+U1VVW0T7RBQqpa6ISFOX5/0GYCqlXgNYA4BSqk9Ez4loTUr5boQQQgghhBBCCCGEv5GfnkPwKzPhhPEAAAAASUVORK5CYII="></image>
+      <text class="action-label">维修手册</text>
+    </view>
+  </view>
+
+  <view class="section-title">常用项目</view>
+  <view class="project-grid">
+    <view class="project-card" wx:for="{{projects}}" wx:key="projectId" bindtap="goProject" data-id="{{item.projectId}}">
+      <view class="project-name">{{item.name}}</view>
+      <view class="project-code">{{item.code}}</view>
+      <view class="project-type tag tag-blue">{{item.type}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">最新维修指南</view>
+  <view class="guide-list">
+    <view class="guide-item" wx:for="{{recentGuides}}" wx:key="_id" bindtap="goGuideDetail" data-id="{{item._id}}">
+      <view class="guide-title">{{item.title}}</view>
+      <view class="guide-meta">
+        <text class="tag tag-orange">{{item.difficulty}}</text>
+        <text class="tag tag-green">{{item.estimatedTime}}</text>
+      </view>
+    </view>
+  </view>
+</view>

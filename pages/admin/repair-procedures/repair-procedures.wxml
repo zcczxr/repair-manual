@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="toolbar">
+    <button class="add-btn" bindtap="showAddModal">+ 新增维修指南</button>
+  </view>
+
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="_id">
+      <view class="item-info">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-meta">
+          <text class="tag tag-orange">{{item.difficulty||'中级'}}</text>
+          <text class="tag tag-blue">{{item.category||'拆装'}}</text>
+          <text class="item-project" wx:if="{{item.projectId}}">{{item.projectId}}</text>
+        </view>
+      </view>
+      <view class="item-actions">
+        <text class="action-edit" bindtap="showEditModal" data-item="{{item}}">编辑</text>
+        <text class="action-del" bindtap="doDelete" data-id="{{item._id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-title">{{isEdit?'编辑指南':'新增维修指南'}}</view>
+      <input class="modal-input" placeholder="标题" value="{{form.title}}" bindinput="onInput" data-field="title" />
+      <input class="modal-input" placeholder="所属项目编码 (如: EDU3-200)" value="{{form.projectId}}" bindinput="onInput" data-field="projectId" />
+      <textarea class="modal-textarea" placeholder="简介" value="{{form.summary}}" bindinput="onInput" data-field="summary"></textarea>
+      <view class="form-row">
+        <picker class="modal-picker" range="{{['诊断','拆装','保养']}}" value="{{catIndex}}" bindchange="onCatChange" style="flex:1;margin-right:10rpx;">
+          <text>{{['诊断','拆装','保养'][catIndex]||'选择分类'}}</text>
+        </picker>
+        <picker class="modal-picker" range="{{['初级','中级','高级']}}" value="{{diffIndex}}" bindchange="onDiffChange" style="flex:1;">
+          <text>{{['初级','中级','高级'][diffIndex]||'选择难度'}}</text>
+        </picker>
+      </view>
+      <input class="modal-input" placeholder="预计时间 (如: 约60分钟)" value="{{form.estimatedTime}}" bindinput="onInput" data-field="estimatedTime" />
+      <textarea class="modal-textarea" placeholder="安全注意事项" value="{{form.precautions}}" bindinput="onInput" data-field="precautions"></textarea>
+      <textarea class="modal-textarea" placeholder="扭矩规格" value="{{form.torqueSpecs}}" bindinput="onInput" data-field="torqueSpecs"></textarea>
+      <view class="modal-btns">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-save" bindtap="doSave">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

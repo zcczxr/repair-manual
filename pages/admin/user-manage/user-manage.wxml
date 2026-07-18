@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="filter-bar">
+    <view class="filter-item {{filterStatus===''?'active':''}}" bindtap="filterByStatus" data-status="">全部</view>
+    <view class="filter-item {{filterStatus==='pending'?'active':''}}" bindtap="filterByStatus" data-status="pending">待审核</view>
+    <view class="filter-item {{filterStatus==='approved'?'active':''}}" bindtap="filterByStatus" data-status="approved">已通过</view>
+    <view class="filter-item {{filterStatus==='rejected'?'active':''}}" bindtap="filterByStatus" data-status="rejected">已拒绝</view>
+  </view>
+
+  <view class="user-list">
+    <view class="user-card" wx:for="{{users}}" wx:key="openid">
+      <view class="user-avatar">{{(item.name||item.nickName||'?').charAt(0)}}</view>
+      <view class="user-info">
+        <view class="user-name">{{item.name||item.nickName||'未命名'}}</view>
+          <text class="user-phone">{{item.phone||''}}</text>
+        <view class="user-meta">
+          <text class="tag {{item.role==='admin'?'tag-red':item.role==='engineer'?'tag-orange':'tag-blue'}}">{{roleName(item.role)}}</text>
+          <text class="tag {{item.status==='pending'?'':item.status==='approved'?'tag-green':'tag-red'}}" style="{{item.status==='pending'?'background:#fff3e0;color:#ff6b00;':''}}">{{statusText(item.status)}}</text>
+        </view>
+      </view>
+      <view class="user-actions" wx:if="{{item.status!=='admin'}}">
+        <view class="action-btn" bindtap="showEditModal" data-user="{{item}}">审核</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{users.length===0}}">
+    <text>暂无用户</text>
+  </view>
+
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-title">审核用户</view>
+      <view class="modal-user-info">
+        <text>姓名: {{editUser.name||editUser.nickName||'未命名'}}</text>
+        <text>手机号: {{editUser.phone||'-'}}</text>
+        <text>地址: {{editUser.address||'-'}}</text>
+        <text wx:if="{{editUser.stationName}}">服务站: {{editUser.stationName}}</text>
+        <text wx:if="{{editUser.engineerId}}">工程师编号: {{editUser.engineerId}}</text>
+        <text style="font-size:22rpx;color:#999;">OpenID: {{editUser.openid}}</text>
+      </view>
+      <view class="form-group">
+        <text class="form-label">角色</text>
+        <picker class="modal-picker" range="{{['服务站','服务工程师']}}" value="{{roleIndex}}" bindchange="onRoleChange">
+          <text>{{['服务站','服务工程师'][roleIndex]||'选择角色'}}</text>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">审核状态</text>
+        <picker class="modal-picker" range="{{['待审核','通过','拒绝']}}" value="{{statusIndex}}" bindchange="onStatusChange">
+          <text>{{['待审核','通过','拒绝'][statusIndex]||'选择状态'}}</text>
+        </picker>
+      </view>
+      <view class="modal-btns">
+        <button class="btn-cancel" bindtap="closeModal">取消</button>
+        <button class="btn-save" bindtap="doSave">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

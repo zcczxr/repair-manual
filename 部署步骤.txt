@@ -1,0 +1,74 @@
+========================================
+   时代新安维修手册 - 部署上线步骤
+========================================
+
+准备工作：
+- 已注册小程序 (AppID: wx374978c5a226391a)
+- 已完成微信认证（个人主体部分功能受限）
+
+===== 第一步：创建云开发环境 =====
+
+1. 打开微信开发者工具，导入本项目
+2. 点击工具栏左上角 "云开发" 按钮
+3. 点击 "开通" → 创建一个环境（如: shidai-xinan-xxx）
+4. 创建后记录 环境ID（如: shidai-xinan-8g8k8kxx）
+
+===== 第二步：配置云环境ID =====
+
+1. 打开 miniprogram/app.js （或 项目根目录/app.js）
+2. 找到 `env: 'your_cloud_env_id'`
+3. 将 `'your_cloud_env_id'` 替换为你的真实环境ID
+   例如：`env: 'shidai-xinan-8g8k8kxx'`
+
+===== 第三步：创建数据库集合 =====
+
+在云开发控制台 → 数据库，创建以下7个集合：
+
+  1. admins              - 管理员白名单
+  2. projects            - 项目列表
+  3. repair_procedures   - 维修指南
+  4. dtc_codes           - 故障码
+  5. favorites           - 用户收藏
+  6. files               - 上传文件
+  7. users               - 用户信息
+
+所有集合权限设置：仅创建者可读写（默认）
+
+===== 第四步：设置管理员 =====
+
+1. 在 admins 集合中手动添加一条记录：
+   {
+     "openid": "你的微信OpenID"
+   }
+2. 如何获取OpenID：部署云函数后，先在小程序点"登录"
+   然后在 users 集合中查看你的 openid 字段
+
+===== 第五步：部署云函数 =====
+
+1. 在云开发控制台 → 云函数
+2. 对着每个云函数右键 → 「上传并部署：云端安装依赖」
+   需要部署的云函数（共14个）：
+   - login
+   - checkAdmin
+   - getProjects
+   - getRepairProcedures
+   - getDtcCodes
+   - getFavorites
+   - getFiles
+   - addProject
+   - addRepairProcedure
+   - addDtcCode
+   - updateItem
+   - deleteItem
+   - manageFavorite
+   - fileUpload
+
+===== 第六步：上传小程序 =====
+
+1. 在开发者工具工具栏点击 "上传" 按钮
+2. 填写版本号和说明
+3. 上传成功后，登录 mp.weixin.qq.com
+4. 在「版本管理」中提交审核
+5. 审核通过后即可发布上线
+
+========================================

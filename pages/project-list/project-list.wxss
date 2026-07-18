@@ -1,0 +1,71 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.filter-bar {
+  display: flex;
+  padding: 20rpx 30rpx;
+  gap: 20rpx;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.filter-item {
+  padding: 12rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  background: #f0f2f5;
+  color: #666;
+}
+
+.filter-item.active {
+  background: #1a6bff;
+  color: #fff;
+}
+
+.list {
+  padding: 0 30rpx;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.project-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+}
+
+.project-code {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.project-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="header">
+    <text class="header-title">管理后台</text>
+    <text class="header-sub">仅管理员可见</text>
+  </view>
+
+  <view class="admin-grid">
+    <view class="admin-card" bindtap="goProjects">
+      <view class="card-icon icon-blue">📋</view>
+      <view class="card-title">项目管理</view>
+      <view class="card-desc">新增/编辑/删除项目</view>
+    </view>
+    <view class="admin-card" bindtap="goProcedures">
+      <view class="card-icon icon-green">🔧</view>
+      <view class="card-title">维修指南管理</view>
+      <view class="card-desc">管理维修步骤和内容</view>
+    </view>
+    <view class="admin-card" bindtap="goManualManage">
+      <view class="card-icon icon-purple">📘</view>
+      <view class="card-title">手册管理</view>
+      <view class="card-desc">上传/编辑维修手册文件</view>
+    </view>
+    <view class="admin-card" bindtap="goDtc">
+      <view class="card-icon icon-orange">⚠️</view>
+      <view class="card-title">故障码管理</view>
+      <view class="card-desc">手动新增/编辑故障码</view>
+    </view>
+    <view class="admin-card" bindtap="goUserManage">
+      <view class="card-icon icon-blue">👥</view>
+      <view class="card-title">用户管理</view>
+      <view class="card-desc">审核用户/分配角色</view>
+    </view>
+    <view class="admin-card" bindtap="goFileUpload">
+      <view class="card-icon icon-purple">📎</view>
+      <view class="card-title">文件上传</view>
+      <view class="card-desc">上传PDF/图片等附件</view>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tips-title">使用提示</text>
+    <text class="tips-text">1. 新增内容后请检查前端显示是否正常</text>
+    <text class="tips-text">2. 文件上传支持PDF、图片、Word文档</text>
+    <text class="tips-text">3. 删除操作不可恢复，请谨慎操作</text>
+  </view>
+</view>

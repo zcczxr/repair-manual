@@ -1,0 +1,85 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.project-info {
+  background: linear-gradient(135deg, #1a6bff, #0052d9);
+  padding: 30rpx;
+  color: #fff;
+}
+
+.project-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.project-code {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.category-tabs {
+  display: flex;
+  padding: 20rpx 30rpx;
+  gap: 16rpx;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tab {
+  padding: 12rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  background: #f0f2f5;
+  color: #666;
+}
+
+.tab.active {
+  background: #1a6bff;
+  color: #fff;
+}
+
+.guide-list {
+  padding: 20rpx 30rpx;
+}
+
+.guide-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.guide-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 10rpx;
+}
+
+.guide-summary {
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.guide-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

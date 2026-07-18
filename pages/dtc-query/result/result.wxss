@@ -1,0 +1,165 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.code-header {
+  background: #fff;
+  padding: 40rpx 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.code-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.code-text {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #222;
+  font-family: monospace;
+}
+
+.code-desc-large {
+  font-size: 30rpx;
+  color: #555;
+  line-height: 1.5;
+}
+
+.info-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #1a6bff;
+}
+
+.cause-item {
+  font-size: 26rpx;
+  color: #555;
+  padding: 12rpx 0;
+  line-height: 1.6;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.cause-item:last-child {
+  border-bottom: none;
+}
+
+.diag-step {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.diag-num {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: #e8f0ff;
+  color: #1a6bff;
+  border-radius: 50%;
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.diag-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.6;
+}
+
+.solution-text {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.7;
+  background: #f0f9f0;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.related-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.related-item:last-child {
+  border-bottom: none;
+}
+
+.related-name {
+  font-size: 26rpx;
+  color: #1a6bff;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.fav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.fav-btn {
+  width: 100%;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+  background: #f0f2f5;
+  color: #666;
+  border: none;
+}
+
+.fav-btn.fav-active {
+  background: #fff0e6;
+  color: #ff6b00;
+}

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: repair-manual
+    env: node
+    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: cd server && node app.js
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://你的账号:你的密码@cluster0.xxxxx.mongodb.net/repair-manual
+      - key: JWT_SECRET
+        generateValue: true

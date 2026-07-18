@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="user-card">
+    <view class="avatar">{{userAvatar}}</view>
+    <view class="user-info">
+      <view class="user-name">{{userName}}</view>
+      <view class="user-role-tag">
+        <text class="tag {{roleTagClass}}">{{roleName}}</text>
+        <text class="tag" wx:if="{{status==='pending'}}" style="background:#fff3e0;color:#ff6b00;">审核中</text>
+        <text class="tag" wx:if="{{status==='rejected'}}" style="background:#ffe8e8;color:#e54545;">已拒绝</text>
+      </view>
+    </view>
+    <button class="login-btn" wx:if="{{!loggedIn}}" bindtap="doLogin">登录</button>
+  </view>
+
+  <view class="detail-card" wx:if="{{loggedIn}}">
+    <view class="detail-row"><text class="dt-label">姓名</text><text class="dt-value">{{userDisplay.name||'-'}}</text></view>
+    <view class="detail-row"><text class="dt-label">手机号</text><text class="dt-value">{{userDisplay.phone||'-'}}</text></view>
+    <view class="detail-row"><text class="dt-label">地址</text><text class="dt-value">{{userDisplay.address||'-'}}</text></view>
+    <view class="detail-row" wx:if="{{userDisplay.stationName}}"><text class="dt-label">服务站</text><text class="dt-value">{{userDisplay.stationName}}</text></view>
+    <view class="detail-row" wx:if="{{userDisplay.engineerId}}"><text class="dt-label">工程师编号</text><text class="dt-value">{{userDisplay.engineerId}}</text></view>
+  </view>
+
+  <view class="stats-row" wx:if="{{loggedIn&&status==='approved'}}">
+    <view class="stat-item">
+      <text class="stat-num">{{favCount.procedure||0}}</text>
+      <text class="stat-label">收藏指南</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{favCount.dtc||0}}</text>
+      <text class="stat-label">收藏故障码</text>
+    </view>
+  </view>
+
+  <view class="pending-card" wx:if="{{loggedIn&&status==='pending'}}">
+    <text class="pending-title">账号审核中</text>
+    <text class="pending-desc">你的账号已提交，请等待管理员审核通过后即可使用全部功能</text>
+  </view>
+
+  <view class="guest-card" wx:if="{{!loggedIn}}">
+    <text class="guest-title">登录后可查看维修手册和故障码</text>
+    <text class="guest-desc">请点击上方"登录"按钮，登录后请联系管理员开通权限</text>
+  </view>
+
+  <view class="menu-list" wx:if="{{loggedIn&&status==='approved'}}">
+    <view class="menu-item" bindtap="goFavorites">
+      <text class="menu-icon">★</text>
+      <text class="menu-label">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goHistory">
+      <text class="menu-icon">◷</text>
+      <text class="menu-label">浏览历史</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-list" wx:if="{{isAdmin}}" style="margin-top:20rpx;">
+    <view class="menu-title">管理员功能</view>
+    <view class="menu-item" bindtap="goAdmin">
+      <text class="menu-icon icon-admin">⚙</text>
+      <text class="menu-label">管理后台</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goUserManage">
+      <text class="menu-icon icon-admin">👥</text>
+      <text class="menu-label">用户管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu-list" style="margin-top:20rpx;">
+    <view class="menu-item" bindtap="clearCache">
+      <text class="menu-icon">🗑</text>
+      <text class="menu-label">清除缓存</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

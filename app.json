@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/project-list/project-list",
+    "pages/manual-list/manual-list",
+    "pages/repair-guide/list/list",
+    "pages/repair-guide/detail/detail",
+    "pages/dtc-query/search/search",
+    "pages/dtc-query/result/result",
+    "pages/favorites/favorites",
+    "pages/profile/profile",
+    "pages/admin/dashboard/dashboard",
+    "pages/admin/file-upload/file-upload",
+    "pages/admin/projects/projects",
+    "pages/admin/repair-procedures/repair-procedures",
+    "pages/admin/dtc-manage/dtc-manage",
+    "pages/admin/manual-manage/manual-manage","pages/admin/user-manage/user-manage","pages/register/register"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a6bff",
+    "navigationBarTitleText": "时代新安维修手册",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6fa"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#1a6bff",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/manual-list/manual-list",
+        "text": "维修手册",
+        "iconPath": "images/manual.png",
+        "selectedIconPath": "images/manual-active.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏",
+        "iconPath": "images/fav.png",
+        "selectedIconPath": "images/fav-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

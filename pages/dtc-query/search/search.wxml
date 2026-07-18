@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="search-area">
+    <view class="search-box">
+      <input class="search-input" placeholder="输入故障码，如 P0A0D" value="{{keyword}}" bindinput="onInput" bindconfirm="doSearch" focus />
+      <view class="search-btn" bindtap="doSearch">查询</view>
+    </view>
+    <text class="search-hint">支持模糊搜索，如输入"P0"可查看所有P开头故障码</text>
+  </view>
+
+  <view class="quick-codes" wx:if="{{!keyword}}">
+    <view class="section-title">常用故障码</view>
+    <view class="code-card" wx:for="{{popularCodes}}" wx:key="code" bindtap="selectCode" data-code="{{item.code}}">
+      <view class="code-row">
+        <text class="code-text">{{item.code}}</text>
+        <text class="tag {{item.severity==='高'?'tag-red':'tag-orange'}}">{{item.severity}}</text>
+      </view>
+      <view class="code-desc">{{item.description}}</view>
+      <view class="code-project" wx:if="{{item.projectId}}">{{item.projectId}}</view>
+    </view>
+  </view>
+
+  <view class="result-list" wx:elif="{{results.length>0}}">
+    <view class="section-title">查询结果 ({{results.length}}条)</view>
+    <view class="code-card" wx:for="{{results}}" wx:key="_id" bindtap="goResult" data-id="{{item._id}}">
+      <view class="code-row">
+        <text class="code-text">{{item.code}}</text>
+        <text class="tag {{item.severity==='高'?'tag-red':item.severity==='中'?'tag-orange':'tag-green'}}">{{item.severity}}</text>
+      </view>
+      <view class="code-desc">{{item.description}}</view>
+      <view class="code-solution" wx:if="{{item.solution}}">解决方案: {{item.solution}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{keyword&&results.length===0}}">
+    <text>未找到匹配的故障码</text>
+  </view>
+</view>

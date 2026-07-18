@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="search-area">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索手册名称..." value="{{keyword}}" bindinput="onInput" bindconfirm="doSearch" />
+      <view class="search-btn" bindtap="doSearch">搜索</view>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-item {{filterCat===''?'active':''}}" bindtap="filterByCat" data-cat="">全部</view>
+    <view class="filter-item {{filterCat==='维修手册'?'active':''}}" bindtap="filterByCat" data-cat="维修手册">维修手册</view>
+    <view class="filter-item {{filterCat==='电路图'?'active':''}}" bindtap="filterByCat" data-cat="电路图">电路图</view>
+    <view class="filter-item {{filterCat==='技术公告'?'active':''}}" bindtap="filterByCat" data-cat="技术公告">技术公告</view>
+    <view class="filter-item {{filterCat==='其他'?'active':''}}" bindtap="filterByCat" data-cat="其他">其他</view>
+  </view>
+
+  <view class="manual-list">
+    <view class="manual-card" wx:for="{{manuals}}" wx:key="fileId" bindtap="previewManual" data-url="{{item.url}}" data-name="{{item.name}}">
+      <view class="manual-icon">
+        <image wx:if="{{item.category==='电路图'}}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAd5JREFUeJztmzFKA0EUQP+LKIiFB7BQELQQLCwsLCwsLCwsLCwsLCwsLA6Ch7CwsBBBEARBEARBEAQh+8NkwyYbM7OZ3U2y84E0k5358+bP7OxAEARBEARBEARBEP4HI01GYK1djcfjizRNb4날JOJ4zhJkvRUWltKax+cc6e1Wq1LALDW7gE4cs4d1Gq1BwDOuR0AO865/Xq9fg8A1todAO+cc/u1Wu0BQJIkBwA+nHN7kj0AiNPpvJum6RGAF5fP0jQ9BvDpnDsqSdMqAcyLGGtty/NQ1oBSVhVj5gI0C2LK5hHGWrsNYK1arXYF4Ms5d+acOwPQdM6dA+gD+DHG3ANouaSGMWbHGHMPoOmc2zPG3APoGGMagH3nnD8RSqVp2qvX6w2bzySMMU0AQ+fcpjHmAUCjXq8PATScc4+2z42xz27j33DO3QNoAJjY+fvGmHsAaZq2jDEPAEbnXIcSBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQhD/MOhF0UVmW5VVRFEMASYReVlmWF2VZngJoAGhYa4dFUcx+c8myLKcsy64BNAHUnXM9Y8wUAMqyPC+KYgigi1kAXSvLMkmSJOa8IAiCIAiCIAiCIAiCIAiCIAiC8M35BkZOhPM8+JpaAAAAAElFTkSuQmCC"></image>
+        <image wx:elif="{{item.category==='技术公告'}}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAd5JREFUeJztmzFKA0EUQP+LKIiFB7BQELQQLCwsLCwsLCwsLCwsLCwsLA6Ch7CwsBBBEARBEARBEAQh+8NkwyYbM7OZ3U2y84E0k5358+bP7OxAEARBEARBEARBEP4HI01GYK1djcfjizRNb4날JOJ4zhJkvRUWltKax+cc6e1Wq1LALDW7gE4cs4d1Gq1BwDOuR0AO865/Xq9fg8A1todAO+cc/u1Wu0BQJIkBwA+nHN7kj0AiNPpvJum6RGAF5fP0jQ9BvDpnDsqSdMqAcyLGGtty/NQ1oBSVhVj5gI0C2LK5hHGWrsNYK1arXYF4Ms5d+acOwPQdM6dA+gD+DHG3ANouaSGMWbHGHMPoOmc2zPG3APoGGMagH3nnD8RSqVp2qvX6w2bzySMMU0AQ+fcpjHmAUCjXq8PATScc4+2z42xz27j33DO3QNoAJjY+fvGmHsAaZq2jDEPAEbnXIcSBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQhD/MOhF0UVmW5VVRFEMASYReVlmWF2VZngJoAGhYa4dFUcx+c8myLKcsy64BNAHUnXM9Y8wUAMqyPC+KYgigi1kAXSvLMkmSJOa8IAiCIAiCIAiCIAiCIAiCIAiC8M35BkZOhPM8+JpaAAAAAElFTkSuQmCC"></image>
+        <image wx:else src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAd5JREFUeJztmzFKA0EUQP+LKIiFB7BQELQQLCwsLCwsLCwsLCwsLCwsLA6Ch7CwsBBBEARBEARBEAQh+8NkwyYbM7OZ3U2y84E0k5358+bP7OxAEARBEARBEARBEP4HI01GYK1djcfjizRNb4날JOJ4zhJkvRUWltKax+cc6e1Wq1LALDW7gE4cs4d1Gq1BwDOuR0AO865/Xq9fg8A1todAO+cc/u1Wu0BQJIkBwA+nHN7kj0AiNPpvJum6RGAF5fP0jQ9BvDpnDsqSdMqAcyLGGtty/NQ1oBSVhVj5gI0C2LK5hHGWrsNYK1arXYF4Ms5d+acOwPQdM6dA+gD+DHG3ANouaSGMWbHGHMPoOmc2zPG3APoGGMagH3nnD8RSqVp2qvX6w2bzySMMU0AQ+fcpjHmAUCjXq8PATScc4+2z42xz27j33DO3QNoAJjY+fvGmHsAaZq2jDEPAEbnXIcSBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQhD/MOhF0UVmW5VVRFEMASYReVlmWF2VZngJoAGhYa4dFUcx+c8myLKcsy64BNAHUnXM9Y8wUAMqyPC+KYgigi1kAXSvLMkmSJOa8IAiCIAiCIAiCIAiCIAiCIAiC8M35BkZOhPM8+JpaAAAAAElFTkSuQmCC"></image>
+      </view>
+      <view class="manual-info">
+        <view class="manual-name">{{item.name}}</view>
+        <view class="manual-meta">
+          <text class="tag tag-blue">{{item.category||'其他'}}</text>
+          <text class="tag tag-green" wx:if="{{item.projectId}}">{{item.projectId}}</text>
+          <text class="manual-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{manuals.length===0}}">
+    <text>暂无手册数据</text>
+  </view>
+</view>

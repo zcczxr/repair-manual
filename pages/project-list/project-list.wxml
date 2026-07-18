@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="filter-bar">
+    <view class="filter-item {{filterType===''?'active':''}}" bindtap="filterByType" data-type="">全部</view>
+    <view class="filter-item {{filterType==='多合一'?'active':''}}" bindtap="filterByType" data-type="多合一">多合一</view>
+    <view class="filter-item {{filterType==='电机控制器'?'active':''}}" bindtap="filterByType" data-type="电机控制器">电机控制器</view>
+  </view>
+
+  <view class="list">
+    <view class="project-card" wx:for="{{projects}}" wx:key="projectId" bindtap="goProject" data-id="{{item.projectId}}">
+      <view class="card-header">
+        <view class="project-name">{{item.name}}</view>
+        <view class="tag {{item.type==='多合一'?'tag-blue':'tag-orange'}}">{{item.type}}</view>
+      </view>
+      <view class="project-code">{{item.code}}</view>
+      <view class="project-desc" wx:if="{{item.description}}">{{item.description}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{projects.length===0}}">
+    <text>暂无项目数据</text>
+  </view>
+</view>

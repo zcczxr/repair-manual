@@ -1,0 +1,96 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-bottom: 4rpx solid transparent;
+}
+
+.tab.active {
+  color: #1a6bff;
+  border-bottom-color: #1a6bff;
+  font-weight: 600;
+}
+
+.fav-list {
+  padding: 20rpx 30rpx;
+}
+
+.fav-card {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.fav-content {
+  flex: 1;
+  padding: 30rpx;
+}
+
+.fav-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.fav-desc {
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+}
+
+.fav-meta {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.fav-time {
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+.fav-del {
+  width: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff5f5;
+  color: #e54545;
+  font-size: 24rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: 16rpx;
+  padding: 0 60rpx;
+}

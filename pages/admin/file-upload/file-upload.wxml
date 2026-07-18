@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="section">
+    <view class="section-title">上传文件</view>
+    <view class="upload-area" bindtap="chooseFile">
+      <text class="upload-icon">+</text>
+      <text class="upload-text">点击选择文件</text>
+      <text class="upload-hint">支持 PDF、JPG、PNG、Word 格式</text>
+    </view>
+    <view class="file-info" wx:if="{{fileName}}">
+      <text class="file-name">📄 {{fileName}}</text>
+      <text class="file-size">{{fileSize}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">文件信息</view>
+    <input class="form-input" placeholder="文件名称 (可选)" value="{{fileTitle}}" bindinput="onTitleInput" />
+    <picker class="form-picker" range="{{projectList}}" range-key="name" value="{{projectIndex}}" bindchange="onProjectChange">
+      <text>{{projectList[projectIndex]?projectList[projectIndex].name:'关联项目 (可选)'}}</text>
+    </picker>
+    <picker class="form-picker" range="{{['维修手册','电路图','技术公告','其他']}}" value="{{fileTypeIndex}}" bindchange="onTypeChange">
+      <text>{{['维修手册','电路图','技术公告','其他'][fileTypeIndex]||'文件分类'}}</text>
+    </picker>
+  </view>
+
+  <button class="submit-btn" bindtap="doUpload" wx:if="{{filePath}}">开始上传</button>
+
+  <view class="uploaded-list">
+    <view class="section-title">已上传文件</view>
+    <view class="file-card" wx:for="{{uploadedFiles}}" wx:key="fileId">
+      <view class="file-card-info">
+        <text class="file-card-name">{{item.name||item.fileName}}</text>
+        <text class="file-card-type tag tag-blue">{{item.category||'其他'}}</text>
+      </view>
+      <view class="file-card-actions">
+        <text class="action-view" bindtap="previewFile" data-url="{{item.url}}">预览</text>
+        <text class="action-del" bindtap="doDeleteFile" data-id="{{item.fileId}}">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

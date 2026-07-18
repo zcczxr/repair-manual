@@ -1,0 +1,54 @@
+<view class="page" wx:if="{{dtc}}">
+  <view class="code-header">
+    <view class="code-main">
+      <text class="code-text">{{dtc.code}}</text>
+      <text class="tag {{dtc.severity==='高'?'tag-red':dtc.severity==='中'?'tag-orange':'tag-green'}}">{{dtc.severity}}风险</text>
+    </view>
+    <view class="code-desc-large">{{dtc.description}}</view>
+  </view>
+
+  <view class="info-section">
+    <view class="info-row">
+      <text class="info-label">故障类型</text>
+      <text class="info-value">{{dtc.dtcType||'未分类'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{dtc.projectId}}">
+      <text class="info-label">适用项目</text>
+      <text class="info-value tag tag-blue">{{dtc.projectId}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{dtc.possibleCauses}}">
+    <view class="section-title">可能原因</view>
+    <view class="cause-list">
+      <view class="cause-item" wx:for="{{dtc.possibleCauses}}" wx:key="*this">{{index+1}}. {{item}}</view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{dtc.diagnosisSteps}}">
+    <view class="section-title">诊断步骤</view>
+    <view class="diag-step" wx:for="{{dtc.diagnosisSteps}}" wx:key="*this">
+      <view class="diag-num">{{index+1}}</view>
+      <view class="diag-text">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{dtc.solution}}">
+    <view class="section-title">解决方案</view>
+    <view class="solution-text">{{dtc.solution}}</view>
+  </view>
+
+  <view class="section" wx:if="{{dtc.relatedProcedures&&dtc.relatedProcedures.length>0}}">
+    <view class="section-title">相关维修指南</view>
+    <view class="related-item" wx:for="{{dtc.relatedProcedures}}" wx:key="*this" bindtap="goGuide" data-id="{{item._id}}">
+      <text class="related-name">{{item.title||item}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="fav-bar">
+    <button class="fav-btn {{isFav?'fav-active':''}}" bindtap="toggleFav">
+      <text>{{isFav?'已收藏':'收藏'}}此故障码</text>
+    </button>
+  </view>
+</view>

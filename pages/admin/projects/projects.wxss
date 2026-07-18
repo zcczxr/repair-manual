@@ -1,0 +1,164 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.toolbar {
+  padding: 20rpx 30rpx;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 22rpx;
+  background: #1a6bff;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.list {
+  padding: 0 30rpx;
+}
+
+.item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.item-code {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-left: 20rpx;
+}
+
+.action-edit {
+  font-size: 24rpx;
+  color: #1a6bff;
+  padding: 6rpx 16rpx;
+  border: 2rpx solid #1a6bff;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.action-del {
+  font-size: 24rpx;
+  color: #e54545;
+  padding: 6rpx 16rpx;
+  border: 2rpx solid #e54545;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 100;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 30rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.modal-input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.modal-picker {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.modal-textarea {
+  width: 100%;
+  height: 160rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 22rpx;
+  background: #f0f2f5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+  border: none;
+}
+
+.btn-save {
+  flex: 1;
+  padding: 22rpx;
+  background: #1a6bff;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}

@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="header" wx:if="{{procedure}}">
+    <view class="title">{{procedure.title}}</view>
+    <view class="tags">
+      <text class="tag tag-orange">{{procedure.difficulty||'中级'}}</text>
+      <text class="tag tag-green">{{procedure.estimatedTime||'约60分钟'}}</text>
+      <text class="tag tag-blue">{{procedure.category||'拆装'}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{procedure&&procedure.tools&&procedure.tools.length>0}}">
+    <view class="section-title">所需工具</view>
+    <view class="tools-wrap">
+      <text class="tool-tag" wx:for="{{procedure.tools}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{procedure&&procedure.precautions}}">
+    <view class="section-title">安全注意事项</view>
+    <view class="precaution-text">{{procedure.precautions}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">维修步骤</view>
+    <view class="steps">
+      <view class="step" wx:for="{{procedure.steps}}" wx:key="stepNo">
+        <view class="step-header">
+          <view class="step-num">{{item.stepNo}}</view>
+          <view class="step-title">{{item.title}}</view>
+        </view>
+        <view class="step-desc">{{item.description}}</view>
+        <image class="step-img" wx:if="{{item.imageUrls&&item.imageUrls[0]}}" src="{{item.imageUrls[0]}}" mode="widthFix" lazy-load></image>
+        <view class="step-warning" wx:if="{{item.warnings}}">
+          <text class="warning-icon">⚠️</text>
+          <text>{{item.warnings}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{procedure&&procedure.torqueSpecs}}">
+    <view class="section-title">扭矩规格</view>
+    <view class="torque-text">{{procedure.torqueSpecs}}</view>
+  </view>
+
+  <view class="fav-bar" wx:if="{{procedure}}">
+    <button class="fav-btn {{isFav?'fav-active':''}}" bindtap="toggleFav">
+      <text>{{isFav?'已收藏':'收藏'}}</text>
+    </button>
+  </view>
+</view>

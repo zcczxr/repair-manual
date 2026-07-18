@@ -1,0 +1,83 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+
+.user-card {
+  background: linear-gradient(135deg, #1a6bff, #0052d9);
+  padding: 40rpx 30rpx;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.avatar {
+  width: 100rpx; height: 100rpx; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48rpx; margin-right: 24rpx; flex-shrink: 0;
+}
+
+.user-name { font-size: 34rpx; font-weight: 600; margin-bottom: 10rpx; }
+
+.user-role-tag { display: flex; gap: 8rpx; }
+
+.login-btn {
+  margin-left: auto; padding: 12rpx 36rpx;
+  background: rgba(255,255,255,0.2); color: #fff;
+  border-radius: 40rpx; font-size: 26rpx;
+  border: 2rpx solid rgba(255,255,255,0.3);
+}
+
+.detail-card {
+  background: #fff; margin: 20rpx 30rpx 0; padding: 24rpx 30rpx;
+  border-radius: 16rpx;
+}
+
+.detail-row { display: flex; padding: 12rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+
+.detail-row:last-child { border-bottom: none; }
+
+.dt-label { font-size: 26rpx; color: #999; width: 150rpx; flex-shrink: 0; }
+
+.dt-value { font-size: 26rpx; color: #333; flex: 1; }
+
+.stats-row {
+  display: flex; background: #fff; padding: 30rpx; margin-bottom: 20rpx;
+}
+
+.stat-item { flex: 1; text-align: center; }
+
+.stat-num { display: block; font-size: 36rpx; font-weight: 700; color: #1a6bff; }
+
+.stat-label { display: block; font-size: 24rpx; color: #999; margin-top: 6rpx; }
+
+.pending-card {
+  background: #fff8e1; margin: 20rpx 30rpx; padding: 30rpx; border-radius: 16rpx;
+}
+
+.pending-title { font-size: 30rpx; font-weight: 600; color: #f57c00; display: block; margin-bottom: 10rpx; }
+
+.pending-desc { font-size: 26rpx; color: #666; line-height: 1.6; }
+
+.guest-card {
+  background: #f0f5ff; margin: 20rpx 30rpx; padding: 30rpx; border-radius: 16rpx; text-align: center;
+}
+
+.guest-title { font-size: 28rpx; color: #1a6bff; font-weight: 500; display: block; margin-bottom: 10rpx; }
+
+.guest-desc { font-size: 24rpx; color: #999; line-height: 1.5; }
+
+.menu-list { background: #fff; }
+
+.menu-title { font-size: 26rpx; color: #999; padding: 20rpx 30rpx 10rpx; }
+
+.menu-item {
+  display: flex; align-items: center; padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.menu-icon { font-size: 32rpx; margin-right: 20rpx; width: 40rpx; text-align: center; }
+
+.icon-admin { color: #ff6b00; }
+
+.menu-label { flex: 1; font-size: 28rpx; color: #333; }
+
+.menu-arrow { font-size: 32rpx; color: #ccc; }

@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{activeTab==='procedure'?'active':''}}" bindtap="switchTab" data-tab="procedure">维修指南</view>
+    <view class="tab {{activeTab==='dtc'?'active':''}}" bindtap="switchTab" data-tab="dtc">故障码</view>
+  </view>
+
+  <view class="fav-list" wx:if="{{list.length>0}}">
+    <view class="fav-card" wx:for="{{list}}" wx:key="_id">
+      <view class="fav-content" catchtap="goDetail" data-item="{{item}}">
+        <view class="fav-title">{{item.title||item.code||item.description}}</view>
+        <view class="fav-desc" wx:if="{{item.description}}">{{item.description}}</view>
+        <view class="fav-meta">
+          <text class="tag tag-blue" wx:if="{{item.type==='procedure'}}">维修指南</text>
+          <text class="tag tag-orange" wx:if="{{item.type==='dtc'}}">故障码</text>
+          <text class="fav-time">{{item.createdAt}}</text>
+        </view>
+      </view>
+      <view class="fav-del" bindtap="removeFav" data-id="{{item._id}}">
+        <text>删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{list.length===0}}">
+    <text>暂无收藏内容</text>
+    <text class="empty-hint">浏览维修指南或故障码时点击收藏按钮即可添加</text>
+  </view>
+</view>

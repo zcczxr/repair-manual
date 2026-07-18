@@ -1,0 +1,145 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.section {
+  background: #fff;
+  margin: 20rpx 30rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #1a6bff;
+}
+
+.upload-area {
+  border: 4rpx dashed #ccc;
+  border-radius: 16rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  background: #fafbfc;
+}
+
+.upload-icon {
+  display: block;
+  font-size: 64rpx;
+  color: #1a6bff;
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.upload-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background: #f0f5ff;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+.file-name {
+  font-size: 24rpx;
+  color: #1a6bff;
+}
+
+.file-size {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-picker {
+  height: 80rpx;
+  line-height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.submit-btn {
+  margin: 20rpx 30rpx;
+  padding: 24rpx;
+  background: #1a6bff;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.uploaded-list {
+  padding: 20rpx 30rpx;
+}
+
+.file-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.file-card-info {
+  flex: 1;
+}
+
+.file-card-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.file-card-type {
+  display: inline-block;
+}
+
+.file-card-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-view {
+  font-size: 24rpx;
+  color: #1a6bff;
+}
+
+.action-del {
+  font-size: 24rpx;
+  color: #e54545;
+}
